@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 2 ICT Interactive Lab Test – Introduction to Coding</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:#25304b;font-family:"Trebuchet MS",Arial,sans-serif}
+header{background:linear-gradient(110deg,#7659c8,#ed6b9c);color:#fff;text-align:center;padding:22px 14px}
+header h1{margin:0;font-size:clamp(24px,4vw,36px)}header p{margin:7px 0 0}
+main{max-width:960px;margin:22px auto;padding:0 14px 35px}.panel{background:#fff;border-radius:19px;padding:22px;margin-bottom:18px;box-shadow:0 8px 25px #24345c15}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{font-weight:700}
+input[type=text]{display:block;width:100%;margin-top:6px;padding:12px;border:2px solid #dce3f2;border-radius:10px;font-size:16px}
+.pill{display:inline-block;background:#eee9ff;color:#6045ae;padding:8px 12px;border-radius:25px;font-weight:800;margin:5px 5px 5px 0}
+button{border:0;border-radius:11px;padding:11px 16px;font-size:15px;font-weight:800;cursor:pointer}.primary{background:#7055c7;color:white}.pink{background:#e95d91;color:white}.soft{background:#edf0fa;color:#354267}
+.q{border:2px solid #e9eefa;border-radius:15px;padding:17px;margin:15px 0}.marks{font-size:13px;color:#7868ae;font-weight:900}.q h3{margin:5px 0 10px;color:#354267}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.piccard{border:2px solid #e3e8f4;border-radius:13px;padding:12px;text-align:center;background:#fbfcff}.emoji{font-size:42px;display:block;margin:5px}
+select{padding:10px;border:2px solid #dce3f2;border-radius:9px;font-size:15px;max-width:100%}
+.pattern{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#fff6e9;border-radius:13px;padding:15px;font-size:33px}
+.pattern select{font-size:18px}
+.mazearea{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr);gap:15px;align-items:center}
+#board{width:100%;max-width:430px;border:3px solid #b5d8a6;border-radius:13px;background:#f1f9df}
+.dirbuttons{display:grid;grid-template-columns:repeat(3,54px);gap:7px;justify-content:center;margin:12px}
+.dirbuttons button{background:#e8e2ff;color:#6045ae;font-size:20px;padding:10px 0}
+.dirbuttons button:nth-child(1){grid-column:2}.dirbuttons button:nth-child(2){grid-column:1;grid-row:2}.dirbuttons button:nth-child(3){grid-column:2;grid-row:2}.dirbuttons button:nth-child(4){grid-column:3;grid-row:2}
+.status{background:#fff4e8;padding:11px;border-radius:10px;text-align:center;min-height:46px;font-weight:700}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.studio-col{background:#f8f7ff;border:2px solid #e7e1ff;border-radius:14px;padding:12px}
+.studio-col h4{text-align:center;margin:4px 0 12px;color:#624caf}
+.part{display:block;width:100%;background:white;border:2px solid #ded8f7;color:#43377a;margin:8px 0;text-align:left;padding:12px;border-radius:12px}
+.part.selected{background:#e9e3ff;border-color:#7055c7;outline:3px solid #d8ceff}
+.target{width:100%;display:block;text-align:left;background:#fff;border:2px dashed #b9acdF;color:#354267;margin:8px 0;padding:12px;border-radius:12px;min-height:55px}
+.target.done{background:#e8f8ee;border:2px solid #62b887;color:#176a3c}
+.target .filled{font-weight:900;color:#176a3c}
+#matchStatus{background:#fff4e8;border-radius:10px;padding:10px;text-align:center;font-weight:700;margin-top:12px;min-height:42px}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+#result{display:none;text-align:center}.score{font-size:52px;color:#7055c7;font-weight:900}.review{text-align:left}
+.good{color:#087c55}.bad{color:#c43d60}footer{text-align:center;color:#78829a;font-size:13px}
+@media(max-width:620px){.panel{padding:14px}.mazearea,.studio{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+@media print{header,.actions,#intro button,footer,.dirbuttons{display:none!important}body{background:white}.panel{box-shadow:none}}
+</style></head>
+<body>
+<header><h1>💻 Introduction to Coding</h1><p>Grade 2 · Interactive Computer Lab Test</p></header>
+<main>
+<section class="panel" id="intro">
+<h2>🌟 Welcome, Young Coder!</h2><p>Complete the activities. Put the story in order, continue the pattern, guide the bird and match the coding studio parts.</p>
+<div class="meta"><div><label>Student name<input id="student" type="text" placeholder="Enter your name"></label></div><div><label>Class / Section<input id="className" type="text" value="Grade 2"></label></div></div>
+<span class="pill">Total: 10 marks</span><span class="pill">Chapter 6: Introduction to Coding</span><span class="pill">4 activities</span><br><br>
+<button class="primary" onclick="start()">Start Lab Test 🚀</button>
+</section>
+<section class="panel" id="test" style="display:none">
+<b id="welcome"></b> <span class="pill">10 Marks</span>
+<div class="q">
+<div class="marks">ACTIVITY 1 · 2 MARKS</div><h3>1. Thirsty Crow – Put the pictures in the correct sequence.</h3>
+<p>The pictures are mixed up! Choose 1, 2 or 3 to show what happens first, next and last.</p>
+<div class="cards">
+<div class="piccard"><span class="emoji">🐦‍⬛🪨🪨</span><b>Crow drops stones</b><br><select id="crow1"><option value="">Order</option><option>1</option><option>2</option><option>3</option></select></div>
+<div class="piccard"><span class="emoji">🐦‍⬛💧</span><b>Crow drinks water</b><br><select id="crow2"><option value="">Order</option><option>1</option><option>2</option><option>3</option></select></div>
+<div class="piccard"><span class="emoji">🐦‍⬛🏺</span><b>Crow finds a pot</b><br><select id="crow3"><option value="">Order</option><option>1</option><option>2</option><option>3</option></select></div>
+</div><p style="font-size:13px;color:#68748f">2 marks for the complete correct order; 1 mark if two picture positions are correct.</p>
+</div>
+<div class="q">
+<div class="marks">ACTIVITY 2 · 2 MARKS</div><h3>2. Look at the pattern and select what comes next.</h3>
+<div class="pattern"><span>🎵</span><span>🚀</span><span>🎁</span><span>🎵</span><span>🚀</span><span>🎁</span><span>🎵</span><span>?</span>
+<select id="pattern"><option value="">Choose</option><option value="rocket">🚀 Rocket</option><option value="gift">🎁 Gift</option><option value="music">🎵 Music</option></select></div>
+<p>Choose the correct picture to continue the pattern.</p>
+</div>
+<div class="q">
+<div class="marks">ACTIVITY 3 · 4 MARKS</div><h3>3. Help the bird reach the pig using direction blocks.</h3>
+<p>Press the arrow buttons to move the bird one square at a time. Follow the open green path to reach the pig.</p>
+<div class="mazearea">
+<svg id="board" viewBox="0 0 350 250" role="img" aria-label="Grid maze with bird at bottom left and pig at top right">
+<g id="grid"></g><text id="bird" x="33" y="224" font-size="27" text-anchor="middle">🐦</text><text x="287.5" y="42" font-size="27" text-anchor="middle">🐷</text>
+</svg>
+<div><div class="status" id="status">The bird is ready. Find the pig!</div>
+<div class="dirbuttons"><button onclick="step(0,-1)" title="North">⬆️</button><button onclick="step(-1,0)" title="West">⬅️</button><button onclick="step(0,1)" title="South">⬇️</button><button onclick="step(1,0)" title="East">➡️</button></div>
+<p style="text-align:center">Correct direction blocks: <b id="count">0</b> / 9</p><button class="soft" style="display:block;margin:auto" onclick="resetPath()">↻ Reset path</button>
+</div></div>
+<p style="font-size:13px;color:#68748f">Earn 4 marks by reaching the pig. Follow the connected green path. Wrong directions will not move the bird.</p>
+</div>
+<div class="q">
+<div class="marks">ACTIVITY 4 · 2 MARKS</div><h3>4. Become a Puzzle Code Studio expert!</h3>
+<p>Click one coding studio part on the left. Then click its correct description on the right. Match all four parts. Each correct match earns ½ mark.</p>
+<div class="studio">
+<div class="studio-col"><h4>🧩 CODING STUDIO PARTS</h4>
+<button class="part" data-part="play" onclick="choosePart('play')">🎮 Play Area</button>
+<button class="part" data-part="toolbox" onclick="choosePart('toolbox')">🧰 Toolbox</button>
+<button class="part" data-part="workspace" onclick="choosePart('workspace')">🧱 Workspace</button>
+<button class="part" data-part="instructions" onclick="choosePart('instructions')">📋 Instructions</button>
+</div>
+<div class="studio-col"><h4>💡 WHAT DOES IT DO?</h4>
+<button class="target" data-target="workspace" onclick="chooseTarget('workspace')">A. Area where we drag and attach code blocks.</button>
+<button class="target" data-target="instructions" onclick="chooseTarget('instructions')">B. Hints that tell us what to do next.</button>
+<button class="target" data-target="play" onclick="chooseTarget('play')">C. Area where we can see things happening.</button>
+<button class="target" data-target="toolbox" onclick="chooseTarget('toolbox')">D. Area that holds the code blocks.</button>
+</div></div>
+<div id="matchStatus">Choose a part on the left to begin matching.</div>
+</div>
+<div class="actions"><button class="soft" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Back to top</button><button class="pink" onclick="submitTest()">Submit Test ✓</button></div>
+</section>
+<section class="panel" id="result"><h2>🎉 Lab Test Completed!</h2><p id="studentResult"></p><div class="score" id="score">0/10</div><h3 id="message"></h3><div class="review" id="review"></div><div class="actions"><button class="soft" onclick="window.print()">Print Result 🖨️</button><button class="primary" onclick="location.reload()">Try Again ↻</button></div></section>
+<footer>Chapter 6 · Introduction to Coding · Grade 2 ICT</footer>
+</main>
+<script>
+const path=[[0,4],[0,3],[0,2],[1,2],[2,2],[2,1],[3,1],[4,1],[5,1],[5,0]];
+let p=0,selectedPart=null,matches={};
+function start(){let n=document.getElementById('student').value.trim();if(!n){alert('Please enter the student name.');return}document.getElementById('welcome').textContent='Good luck, '+n+'!';document.getElementById('intro').style.display='none';document.getElementById('test').style.display='block';draw();window.scrollTo(0,0)}
+function draw(){
+ const g=document.getElementById('grid');g.innerHTML='';
+ for(let y=0;y<5;y++)for(let x=0;x<6;x++){
+  let on=path.some(c=>c[0]===x&&c[1]===y);
+  let r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  r.setAttribute('x',5+x*56.5);r.setAttribute('y',5+y*47.5);r.setAttribute('width',55);r.setAttribute('height',46);r.setAttribute('rx',5);
+  r.setAttribute('fill',on?'#c9e9a9':'#7e8fa5');r.setAttribute('stroke','#fff');r.setAttribute('stroke-width',2);g.appendChild(r);
+ }
+ let b=document.getElementById('bird');b.setAttribute('x',32+path[p][0]*56.5);b.setAttribute('y',34+path[p][1]*47.5);
+}
+function step(dx,dy){
+ if(p>=path.length-1){document.getElementById('status').textContent='You did it! The bird reached the pig! 🐷';return}
+ const now=path[p],next=path[p+1];
+ if(next[0]-now[0]!==dx||next[1]-now[1]!==dy){document.getElementById('status').textContent='Not that way! Look at the green path and try again.';return}
+ p++;document.getElementById('count').textContent=p;draw();
+ document.getElementById('status').textContent=p===path.length-1?'Hooray! The bird reached the pig! 🐷':'Great direction block! Keep going.';
+}
+function resetPath(){p=0;document.getElementById('count').textContent='0';document.getElementById('status').textContent='The bird is ready. Find the pig!';draw()}
+function choosePart(part){
+ if(matches[part]){document.getElementById('matchStatus').textContent='You have already matched that part. Choose another one.';return}
+ selectedPart=part;
+ document.querySelectorAll('.part').forEach(b=>b.classList.toggle('selected',b.dataset.part===part));
+ document.getElementById('matchStatus').textContent='Now click the description that matches '+part+'.';
+}
+function chooseTarget(target){
+ if(!selectedPart){document.getElementById('matchStatus').textContent='First choose a part from the left.';return}
+ if(matches[selectedPart])return;
+ if(selectedPart===target){
+  matches[selectedPart]=true;
+  const partBtn=document.querySelector('.part[data-part="'+selectedPart+'"]');
+  partBtn.classList.remove('selected');partBtn.style.background='#e8f8ee';partBtn.style.borderColor='#62b887';partBtn.disabled=true;
+  const targetBtn=document.querySelector('.target[data-target="'+target+'"]');
+  targetBtn.classList.add('done');targetBtn.innerHTML='✓ '+targetBtn.textContent;targetBtn.disabled=true;
+  document.getElementById('matchStatus').textContent='Correct match! Well done! 🎉';
+  selectedPart=null;
+ }else{
+  document.getElementById('matchStatus').textContent='Not quite. Try another description for '+selectedPart+'.';
+ }
+}
+function submitTest(){
+ let score=0,details=[];
+ let crow=['crow1','crow2','crow3'].map(id=>document.getElementById(id).value);
+ let crowCount=[2,3,1].filter((v,i)=>crow[i]===String(v)).length;
+ let crowMarks=crowCount===3?2:(crowCount>=2?1:0);score+=crowMarks;
+ details.push(`<p class="${crowMarks===2?'good':'bad'}">${crowMarks===2?'✓':'✗'} Thirsty Crow sequence: ${crowMarks}/2</p>`);
+ let pat=document.getElementById('pattern').value==='rocket';if(pat)score+=2;
+ details.push(`<p class="${pat?'good':'bad'}">${pat?'✓':'✗'} Picture pattern: ${pat?'2':'0'}/2</p>`);
+ let mazeMarks=Math.min(p,4);score+=mazeMarks;
+ details.push(`<p class="${mazeMarks===4?'good':'bad'}">${mazeMarks===4?'✓':'✗'} Bird direction path: ${mazeMarks}/4</p>`);
+ let partMarks=Object.keys(matches).length*.5;score+=partMarks;
+ details.push(`<p class="${partMarks===2?'good':'bad'}">${partMarks===2?'✓':'✗'} Puzzle Code Studio matching: ${partMarks}/2</p>`);
+ document.getElementById('test').style.display='none';document.getElementById('result').style.display='block';
+ document.getElementById('studentResult').textContent=document.getElementById('student').value+' · '+document.getElementById('className').value;
+ document.getElementById('score').textContent=score+'/10';
+ document.getElementById('message').textContent=score===10?'Excellent! You are a Coding Champion! ⭐':score>=7?'Very good work! Keep practising! 🌟':'Good try! Keep learning and try again! 💪';
+ document.getElementById('review').innerHTML='<h3>Activity-wise result</h3>'+details.join('')+'<p><b>Answer key:</b> Crow – drops stones (2), drinks water (3), finds pot (1). Pattern – rocket. Bird – follow the connected green path. Studio – Play Area: see action; Toolbox: holds blocks; Workspace: attach blocks; Instructions: hints.</p>';
+ window.scrollTo(0,0);
+}
+draw();
+</script></body></html>
